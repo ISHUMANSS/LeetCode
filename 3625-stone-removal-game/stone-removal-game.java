@@ -1,21 +1,18 @@
 class Solution {
     public boolean canAliceWin(int n) {
-        //can just brute force it cause it starts at 10 stones and go down
-        //like a series of if statements
-        int count = 10;
 
-        boolean isTurn = true;
+        boolean isAliceTurn = true;
 
-        while(n >= count){
-            System.out.println(n - count);
-            n -= count;
+        int stones = 10;
+
+        while(n >= stones){
+            isAliceTurn = !isAliceTurn;
             
-            count --;
-
-            isTurn = !isTurn;
+            n = n - stones;
+            stones --;
         }
 
-
-        return !isTurn;
+        return !isAliceTurn;
+        
     }
 }
